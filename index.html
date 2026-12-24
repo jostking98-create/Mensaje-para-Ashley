@@ -424,7 +424,7 @@
               <span class="text-[10px] text-white/75 mt-0.5">Toca para abrir</span>
             </div>
             <div class="gift-content absolute inset-0">
-              <img src="25560.jpg" data-label="25560.jpg" alt="Risas en el pasillo" class="w-full h-full object-cover" />
+              <img src="regalo2.jpg" data-label="regalo2.jpg" alt="Risas en el pasillo" class="w-full h-full object-cover" />
               <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-2">
                 <p class="text-[11px] font-semibold text-white leading-tight">Risas en el pasillo 😂</p>
               </div>
@@ -439,7 +439,7 @@
               <span class="text-[10px] text-white/75 mt-0.5">Toca para abrir</span>
             </div>
             <div class="gift-content absolute inset-0">
-              <img src="25561.jpg" data-label="25561.jpg" alt="Actitud de pasarela" class="w-full h-full object-cover" />
+              <img src="regalo3.jpg" data-label="regalo3.jpg" alt="Actitud de pasarela" class="w-full h-full object-cover" />
               <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-2">
                 <p class="text-[11px] font-semibold text-white leading-tight">Actitud de pasarela</p>
               </div>
@@ -454,7 +454,7 @@
               <span class="text-[10px] text-white/75 mt-0.5">Toca para abrir</span>
             </div>
             <div class="gift-content absolute inset-0">
-              <img src="25562.jpg" data-label="25562.jpg" alt="Sin batería social" class="w-full h-full object-cover" />
+              <img src="regalo4.jpg" data-label="regalo4.jpg" alt="Sin batería social" class="w-full h-full object-cover" />
               <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-2">
                 <p class="text-[11px] font-semibold text-white leading-tight">Sin batería social 😅</p>
               </div>
@@ -566,7 +566,7 @@
         if (e.key === 'ArrowLeft') setStep(currentStep - 1);
       });
 
-      // --- Canvas Fallback + Cache-Busting Retry for Gift JPGs ---
+      // --- Canvas Fallback for Missing Local JPGs ---
       function buildCanvasFallback(label) {
         try {
           const c = document.createElement('canvas');
@@ -599,16 +599,7 @@
       }
 
       document.querySelectorAll('.gift-box img').forEach((img) => {
-        img.decoding = 'async';
         img.addEventListener('error', function () {
-          if (!this.dataset.retried) {
-            this.dataset.retried = '1';
-            const baseSrc = (this.getAttribute('src') || '').split('?')[0];
-            if (baseSrc) {
-              this.src = `${baseSrc}?v=${Date.now()}`;
-              return;
-            }
-          }
           if (this.dataset.fallbackSet) return;
           this.dataset.fallbackSet = '1';
           this.src = buildCanvasFallback(this.dataset.label);
