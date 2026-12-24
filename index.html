@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mensaje para Ashley</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      --bg-image: url("26259.jpg");
+      background-color: #10332b;
+      background-image:
+        linear-gradient(180deg, rgba(8, 22, 19, 0.36) 0%, rgba(10, 20, 26, 0.52) 100%),
+        var(--bg-image),
+        linear-gradient(180deg, #0d3a30 0%, #091d22 100%);
+      background-size: cover, cover, cover;
+      background-position: center, center, center;
+      background-repeat: no-repeat, no-repeat, no-repeat;
+      background-attachment: fixed;
+      color: #f8fafc;
+      width: 100vw;
+      min-height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(180deg, rgba(8, 22, 19, 0.28) 0%, rgba(10, 20, 26, 0.44) 100%),
+        var(--bg-image);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .font-display {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: 0.01em;
+    }
+
+    /* Ambient canvases */
+    #snowCanvas, #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #snowCanvas { z-index: 1; }
+    #confettiCanvas { z-index: 50; }
+
+    /* Main mobile-first app shell */
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 440px;
+      height: 100dvh;
+      max-height: 860px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 18px 22px;
+      background: linear-gradient(165deg, rgba(16, 51, 43, 0.42) 0%, rgba(15, 23, 42, 0.52) 55%, rgba(30, 27, 75, 0.42) 100%);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.72), 0 0 40px rgba(16, 185, 129, 0.16);
+    }
+
+    @media (min-width: 500px) {
+      .app-shell {
+        height: 92dvh;
+        border-radius: 30px;
+      }
+    }
+
+    /* Step indicator dots */
+    .step-pill {
+      height: 4px;
+      flex: 1;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+    }
+    .step-pill-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #34d399, #fbbf24);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Views container */
+    .views-stage {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      margin: 14px 0;
+    }
+
+    .view-panel {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow-y: auto;
+      padding: 6px 2px;
+      opacity: 0;
+      transform: translateY(20px) scale(0.97);
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      scrollbar-width: none;
+    }
+    .view-panel::-webkit-scrollbar { display: none; }
+
+    .view-panel.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Glass cards */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .glass-emerald {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(6, 78, 59, 0.35));
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+    .glass-gold {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(120, 53, 15, 0.32));
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+    .glass-purple {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(88, 28, 135, 0.35));
+      border-color: rgba(192, 132, 252, 0.35);
+    }
+
+    /* Gift box animations */
+    .gift-box {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.25s ease;
+    }
+    .gift-box:active {
+      transform: scale(0.95);
+    }
+    .gift-lid {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+    .gift-box.opened .gift-lid {
+      opacity: 0;
+      transform: scale(1.22) translateY(-18px);
+      pointer-events: none;
+    }
+    .gift-content {
+      opacity: 0;
+      transform: scale(0.88);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    }
+    .gift-box.opened .gift-content {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Simple access lock screen */
+    #lockScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, rgba(16, 185, 129, 0.22), rgba(7, 17, 20, 0.96) 70%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    #lockScreen.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Access Lock Screen (simple client-side gate; edit ACCESS_CODE below) -->
+  <div id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+    <div class="glass-card glass-emerald w-full max-w-sm rounded-3xl p-6 text-center">
+      <div class="text-4xl mb-2">🔐</div>
+      <p class="text-[11px] font-bold uppercase tracking-widest text-amber-300">Acceso privado</p>
+      <h2 id="lockTitle" class="font-display text-2xl font-extrabold text-white mt-1">Solo para Ashley</h2>
+      <p class="font-editorial text-sm text-slate-200/90 mt-1.5">
+        Escribe la clave secreta que te dio José para abrir tu mensaje.
+      </p>
+
+      <form id="lockForm" class="mt-4 space-y-3">
+        <input
+          type="password"
+          id="lockInput"
+          autocomplete="off"
+          placeholder="Escribe la clave..."
+          class="w-full px-4 py-3 rounded-2xl bg-slate-950/70 border border-amber-300/35 text-white text-center text-sm focus:outline-none focus:border-amber-300"
+        />
+        <button
+          type="submit"
+          class="w-full py-3 rounded-2xl font-bold text-sm text-slate-950 bg-gradient-to-r from-amber-200 via-amber-300 to-emerald-300 shadow-lg active:scale-[0.98] transition cursor-pointer"
+        >
+          Entrar 🎁
+        </button>
+      </form>
+
+      <p id="lockError" class="text-xs text-rose-300 font-semibold mt-2.5 min-h-[1rem]"></p>
+    </div>
+  </div>
+
+  <canvas id="snowCanvas"></canvas>
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Decorative Corner Nutcracker Illustrations -->
+  <div class="fixed bottom-0 left-2 sm:left-8 pointer-events-none z-[2] opacity-30 sm:opacity-45 hidden min-[380px]:block" aria-hidden="true">
+    <svg width="110" height="210" viewBox="0 0 110 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M26 52 L32 14 L78 14 L84 52 Z" fill="#1e1b4b" stroke="#fbbf24" stroke-width="2.5"/>
+      <rect x="24" y="48" width="62" height="10" rx="3" fill="#fbbf24"/>
+      <circle cx="55" cy="30" r="6" fill="#fbbf24"/>
+      <rect x="30" y="58" width="50" height="44" rx="6" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="2"/>
+      <circle cx="44" cy="74" r="3.5" fill="#1e293b"/>
+      <circle cx="66" cy="74" r="3.5" fill="#1e293b"/>
+      <path d="M32 88 Q44 80 55 88 Q66 80 78 88 Q68 97 55 92 Q42 97 32 88 Z" fill="#334155"/>
+      <path d="M36 96 L55 120 L74 96 Z" fill="#f8fafc" fill-opacity="0.9"/>
+      <rect x="22" y="102" width="66" height="62" rx="8" fill="#991b1b" stroke="#fbbf24" stroke-width="2.5"/>
+      <line x1="22" y1="120" x2="88" y2="120" stroke="#fbbf24" stroke-width="2"/>
+      <line x1="22" y1="138" x2="88" y2="138" stroke="#fbbf24" stroke-width="2"/>
+      <line x1="55" y1="102" x2="55" y2="164" stroke="#fbbf24" stroke-width="2.5"/>
+      <circle cx="20" cy="112" r="7" fill="#fbbf24"/>
+      <circle cx="90" cy="112" r="7" fill="#fbbf24"/>
+      <rect x="32" y="164" width="18" height="36" fill="#1e3a8a" stroke="#fbbf24" stroke-width="2"/>
+      <rect x="60" y="164" width="18" height="36" fill="#1e3a8a" stroke="#fbbf24" stroke-width="2"/>
+      <rect x="24" y="196" width="62" height="12" rx="4" fill="#fbbf24"/>
+    </svg>
+  </div>
+
+  <div class="fixed bottom-0 right-2 sm:right-8 pointer-events-none z-[2] opacity-30 sm:opacity-45 hidden min-[380px]:block" aria-hidden="true" style="transform: scaleX(-1);">
+    <svg width="110" height="210" viewBox="0 0 110 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M26 52 L32 14 L78 14 L84 52 Z" fill="#1e1b4b" stroke="#fbbf24" stroke-width="2.5"/>
+      <rect x="24" y="48" width="62" height="10" rx="3" fill="#fbbf24"/>
+      <circle cx="55" cy="30" r="6" fill="#fbbf24"/>
+      <rect x="30" y="58" width="50" height="44" rx="6" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="2"/>
+      <circle cx="44" cy="74" r="3.5" fill="#1e293b"/>
+      <circle cx="66" cy="74" r="3.5" fill="#1e293b"/>
+      <path d="M32 88 Q44 80 55 88 Q66 80 78 88 Q68 97 55 92 Q42 97 32 88 Z" fill="#334155"/>
+      <path d="M36 96 L55 120 L74 96 Z" fill="#f8fafc" fill-opacity="0.9"/>
+      <rect x="22" y="102" width="66" height="62" rx="8" fill="#991b1b" stroke="#fbbf24" stroke-width="2.5"/>
+      <line x1="22" y1="120" x2="88" y2="120" stroke="#fbbf24" stroke-width="2"/>
+      <line x1="22" y1="138" x2="88" y2="138" stroke="#fbbf24" stroke-width="2"/>
+      <line x1="55" y1="102" x2="55" y2="164" stroke="#fbbf24" stroke-width="2.5"/>
+      <circle cx="20" cy="112" r="7" fill="#fbbf24"/>
+      <circle cx="90" cy="112" r="7" fill="#fbbf24"/>
+      <rect x="32" y="164" width="18" height="36" fill="#1e3a8a" stroke="#fbbf24" stroke-width="2"/>
+      <rect x="60" y="164" width="18" height="36" fill="#1e3a8a" stroke="#fbbf24" stroke-width="2"/>
+      <rect x="24" y="196" width="62" height="12" rx="4" fill="#fbbf24"/>
+    </svg>
+  </div>
+
+  <main class="app-shell">
+    <!-- Top Progress & Header -->
+    <header class="w-full z-20">
+      <div class="flex gap-2 mb-3">
+        <div class="step-pill"><div class="step-pill-fill" id="pill0"></div></div>
+        <div class="step-pill"><div class="step-pill-fill" id="pill1"></div></div>
+        <div class="step-pill"><div class="step-pill-fill" id="pill2"></div></div>
+      </div>
+      <div class="relative flex items-center justify-center w-full">
+        <p class="text-[11px] font-semibold tracking-wide text-slate-300/90 uppercase text-center">
+          ✿ 𝐌𝐄𝐍𝐒𝐀𝐉𝐄 𝐏𝐀𝐑𝐀 𝐀𝐒𝐇𝐋𝐄𝐘 ✿
+        </p>
+        <span class="absolute right-0 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-amber-300 shrink-0" id="stepCounter">
+          1 / 3
+        </span>
+      </div>
+    </header>
+
+    <!-- 3 Distinct Panels -->
+    <div class="views-stage">
+
+      <!-- PART 1: COVER / HERO -->
+      <section class="view-panel active text-center" id="panel0">
+        <h1 class="font-display text-[1.45rem] min-[380px]:text-[1.65rem] sm:text-[1.95rem] font-black tracking-tight leading-tight whitespace-nowrap bg-gradient-to-r from-emerald-200 via-amber-200 to-purple-200 bg-clip-text text-transparent px-1">
+          ✿ 𝐌𝐄𝐍𝐒𝐀𝐉𝐄 𝐏𝐀𝐑𝐀 𝐀𝐒𝐇𝐋𝐄𝐘 ✿
+        </h1>
+        <p class="mt-2 text-sm font-medium text-amber-200/90 tracking-wide">
+          De parte de José
+        </p>
+        <p class="mt-1 text-xs font-medium text-emerald-200/90 tracking-wide">
+          Abre primero el mensaje
+        </p>
+        <div class="mt-7 flex flex-col gap-3.5 px-4 items-center">
+          <button type="button" id="openMsgBtn" class="relative w-full max-w-[230px] h-12 rounded-xl font-bold text-xs text-slate-900 bg-gradient-to-br from-amber-100 via-amber-200 to-amber-300 border-2 border-amber-400/80 shadow-lg shadow-black/40 hover:scale-[1.03] active:scale-[0.97] transition cursor-pointer overflow-hidden flex items-end justify-center pb-1.5">
+            <svg class="absolute top-0 left-0 w-full h-full pointer-events-none" viewBox="0 0 230 48" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="0,0 115,24 230,0" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" stroke-linejoin="round" opacity="0.95" />
+              <line x1="0" y1="48" x2="96" y2="20" stroke="#d97706" stroke-width="1.1" opacity="0.35" />
+              <line x1="230" y1="48" x2="134" y2="20" stroke="#d97706" stroke-width="1.1" opacity="0.35" />
+            </svg>
+            <span class="absolute top-[15px] left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-gradient-to-br from-red-600 to-red-800 border border-amber-300/90 shadow-md"></span>
+            <span class="relative z-10 tracking-wide">𝓵𝓮𝓮𝓻 𝓶𝓮𝓷𝓼𝓪𝓳𝓮</span>
+          </button>
+
+          <button type="button" id="openGiftsBtn" class="relative w-full max-w-[230px] h-12 rounded-xl font-bold text-xs text-white bg-gradient-to-br from-emerald-700 via-emerald-800 to-emerald-950 border-2 border-amber-400/80 shadow-lg shadow-black/40 hover:scale-[1.03] active:scale-[0.97] transition cursor-pointer overflow-visible flex items-center justify-center">
+            <svg class="absolute -top-2.5 left-1/2 -translate-x-1/2 w-10 h-4 pointer-events-none" viewBox="0 0 40 16" fill="none" aria-hidden="true">
+              <path d="M20 14 C12 2, 2 4, 8 12 C11 15, 16 15, 20 14 Z" fill="#fbbf24" stroke="#b45309" stroke-width="1.2"/>
+              <path d="M20 14 C28 2, 38 4, 32 12 C29 15, 24 15, 20 14 Z" fill="#fbbf24" stroke="#b45309" stroke-width="1.2"/>
+              <circle cx="20" cy="13" r="2.8" fill="#fef08a" stroke="#b45309" stroke-width="1"/>
+            </svg>
+            <span class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-2.5 bg-gradient-to-r from-amber-300 via-amber-400 to-amber-300 opacity-90 pointer-events-none"></span>
+            <span class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-2 bg-gradient-to-b from-amber-300 via-amber-400 to-amber-300 opacity-85 pointer-events-none"></span>
+            <span class="relative z-10 px-2.5 py-0.5 rounded-md bg-emerald-950/90 border border-amber-400/50 text-amber-200 tracking-wide">𝓿𝓮𝓻 𝓻𝓮𝓰𝓪𝓵𝓸𝓼</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- PART 2: THE MESSAGE -->
+      <section class="view-panel" id="panel1">
+        <div class="glass-card glass-emerald rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-3 pb-3 border-b border-white/10">
+            <div>
+              <p class="text-[11px] uppercase tracking-widest text-amber-300 font-bold">Una carta para ti</p>
+              <h2 class="font-display text-lg sm:text-xl font-extrabold text-white tracking-wide">✿ 𝐏𝐀𝐑𝐀 𝐀𝐒𝐇𝐋𝐄𝐘 ✿</h2>
+            </div>
+            <span class="text-2xl">💌</span>
+          </div>
+
+          <div class="font-editorial space-y-3 text-[1.08rem] text-slate-100/95 leading-relaxed">
+            <p>
+              Feliz Navidad, Ashley. Gracias por hacer que este año escolar fuera tan memorable y por estar siempre ahí con tu energía única.
+            </p>
+            <p>
+              Y como sobreviste a todo a pesar de que debías cosas y siempre sacándole cosas buenas de un desastre y algo tan simple.
+            </p>
+            <p>
+              Ojalá descanses un montón en estas fiestas, la pases increíble con tu familia y que el próximo año venga lleno de buenas noticias, cero estrés escolar y muchas más risas. Y nunca cambies a pesar de las condiciones.
+            </p>
+          </div>
+
+          <div class="font-editorial mt-5 pt-3 border-t border-white/10 flex items-center justify-between">
+            <p class="text-sm italic text-slate-300">Con mucho cariño,</p>
+            <p class="text-base font-bold text-amber-300">— José (“Peralta”)</p>
+          </div>
+        </div>
+        <button type="button" id="msgToGiftsBtn" class="relative mt-4 w-full h-12 rounded-xl font-bold text-xs text-slate-900 bg-gradient-to-br from-amber-100 via-amber-200 to-amber-300 border-2 border-amber-400/80 shadow-lg shadow-black/40 hover:scale-[1.02] active:scale-[0.98] transition cursor-pointer overflow-hidden flex items-end justify-center pb-1.5">
+          <svg class="absolute top-0 left-0 w-full h-full pointer-events-none" viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true">
+            <polygon points="0,0 200,24 400,0" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" stroke-linejoin="round" opacity="0.95" />
+            <line x1="0" y1="48" x2="170" y2="20" stroke="#d97706" stroke-width="1.1" opacity="0.35" />
+            <line x1="400" y1="48" x2="230" y2="20" stroke="#d97706" stroke-width="1.1" opacity="0.35" />
+          </svg>
+          <span class="absolute top-[15px] left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-gradient-to-br from-red-600 to-red-800 border border-amber-300/90 shadow-md"></span>
+          <span class="relative z-10 tracking-wide">Ver tus 4 regalos</span>
+        </button>
+      </section>
+
+      <!-- PART 3: THE 4 GIFTS -->
+      <section class="view-panel" id="panel2">
+        <div class="text-center mb-3">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-amber-300">Tus 4 Regalos</span>
+          <h2 class="font-display text-2xl font-extrabold text-white mt-0.5">Toca cada caja 🎁</h2>
+          <p class="font-editorial text-sm text-slate-200/90 mt-0.5" id="giftStatus">0 / 4 regalos abiertos</p>
+
+          <label class="font-editorial inline-flex items-center gap-1.5 mt-2 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 border border-white/20 text-emerald-200 cursor-pointer hover:bg-white/15 transition">
+            📁 Probar mis 4 fotos aquí
+            <input type="file" id="localPhotoInput" accept="image/*" multiple class="hidden" />
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3" id="giftGrid">
+          <!-- Gift 1 -->
+          <div class="gift-box glass-card glass-emerald rounded-2xl aspect-square" data-idx="0" data-caption="Modo estudiosa 📚">
+            <div class="gift-lid absolute inset-0 flex flex-col items-center justify-center p-2 z-10 bg-gradient-to-br from-emerald-500/40 to-emerald-950/60">
+              <span class="text-4xl mb-1 drop-shadow">🎁</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-200">Regalo 1</span>
+              <span class="text-[10px] text-white/75 mt-0.5">Toca para abrir</span>
+            </div>
+            <div class="gift-content absolute inset-0">
+              <img src="25559.jpg" data-label="25559.jpg" alt="Modo estudiosa" class="w-full h-full object-cover" />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-2">
+                <p class="text-[11px] font-semibold text-white leading-tight">Modo estudiosa 📚</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gift 2 -->
+          <div class="gift-box glass-card glass-gold rounded-2xl aspect-square" data-idx="1" data-caption="Risas en el pasillo 😂">
+            <div class="gift-lid absolute inset-0 flex flex-col items-center justify-center p-2 z-10 bg-gradient-to-br from-amber-500/40 to-amber-950/60">
+              <span class="text-4xl mb-1 drop-shadow">🎀</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-200">Regalo 2</span>
+              <span class="text-[10px] text-white/75 mt-0.5">Toca para abrir</span>
+            </div>
+            <div class="gift-content absolute inset-0">
+              <img src="25560.jpg" data-label="25560.jpg" alt="Risas en el pasillo" class="w-full h-full object-cover" />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-2">
+                <p class="text-[11px] font-semibold text-white leading-tight">Risas en el pasillo 😂</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gift 3 -->
+          <div class="gift-box glass-card glass-purple rounded-2xl aspect-square" data-idx="2" data-caption="Actitud de pasarela">
+            <div class="gift-lid absolute inset-0 flex flex-col items-center justify-center p-2 z-10 bg-gradient-to-br from-purple-500/40 to-purple-950/65">
+              <span class="text-4xl mb-1 drop-shadow">📦</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-purple-200">Regalo 3</span>
+              <span class="text-[10px] text-white/75 mt-0.5">Toca para abrir</span>
+            </div>
+            <div class="gift-content absolute inset-0">
+              <img src="25561.jpg" data-label="25561.jpg" alt="Actitud de pasarela" class="w-full h-full object-cover" />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-2">
+                <p class="text-[11px] font-semibold text-white leading-tight">Actitud de pasarela</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gift 4 -->
+          <div class="gift-box glass-card glass-emerald rounded-2xl aspect-square" data-idx="3" data-caption="Sin batería social 😅">
+            <div class="gift-lid absolute inset-0 flex flex-col items-center justify-center p-2 z-10 bg-gradient-to-br from-teal-500/40 to-emerald-950/65">
+              <span class="text-4xl mb-1 drop-shadow">🎁</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-200">Regalo 4</span>
+              <span class="text-[10px] text-white/75 mt-0.5">Toca para abrir</span>
+            </div>
+            <div class="gift-content absolute inset-0">
+              <img src="25562.jpg" data-label="25562.jpg" alt="Sin batería social" class="w-full h-full object-cover" />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-2">
+                <p class="text-[11px] font-semibold text-white leading-tight">Sin batería social 😅</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="font-editorial text-xs italic text-slate-300 text-center mt-2.5">
+          Toca una foto abierta para verla más grande 🔍
+        </p>
+
+        <div class="mt-3">
+          <button type="button" id="confettiBtn" class="font-editorial w-full py-3 rounded-2xl font-bold text-base text-slate-950 bg-gradient-to-r from-emerald-300 via-amber-300 to-emerald-300 shadow-lg shadow-emerald-500/20 active:scale-[0.98] transition cursor-pointer">
+            ¡Feliz Navidad! 🎉
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom Step Navigation (Only Previous) -->
+    <footer class="flex items-center justify-center z-20">
+      <button type="button" id="prevBtn" class="font-editorial w-full py-2.5 rounded-2xl text-sm font-semibold bg-white/10 border border-white/15 text-white active:scale-[0.97] transition disabled:opacity-35 disabled:pointer-events-none cursor-pointer">
+        ← Anterior
+      </button>
+    </footer>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div class="relative w-full max-w-sm bg-slate-900/95 border border-white/20 rounded-3xl p-3 shadow-2xl">
+      <button type="button" id="closeLightboxBtn" class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-amber-400 text-slate-950 font-black text-base shadow-lg flex items-center justify-center cursor-pointer">
+        ✕
+      </button>
+      <img id="lightboxImg" src="" alt="Foto ampliada" class="w-full max-h-[68dvh] object-contain rounded-2xl bg-black/40" />
+      <p id="lightboxCaption" class="text-sm text-center text-white font-semibold mt-3 px-2"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // --- Step Navigation ---
+      const ACCESS_CODES = ['ashley2026', 'ashley', 'peralta'];
+      const lockScreen = document.getElementById('lockScreen');
+      const lockForm = document.getElementById('lockForm');
+      const lockInput = document.getElementById('lockInput');
+      const lockError = document.getElementById('lockError');
+
+      function unlockApp() {
+        lockScreen.classList.add('unlocked');
+        try {
+          sessionStorage.setItem('ashley_unlocked', '1');
+        } catch (e) {}
+      }
+
+      try {
+        if (sessionStorage.getItem('ashley_unlocked') === '1') {
+          lockScreen.classList.add('unlocked');
+        }
+      } catch (e) {}
+
+      lockForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const value = (lockInput.value || '').trim().toLowerCase();
+        const validCodes = ACCESS_CODES.map((c) => String(c).trim().toLowerCase());
+        if (value && validCodes.includes(value)) {
+          lockError.textContent = '';
+          unlockApp();
+        } else {
+          lockError.textContent = 'Clave incorrecta, intenta de nuevo.';
+          lockInput.focus();
+        }
+      });
+
+      const panels = [
+        document.getElementById('panel0'),
+        document.getElementById('panel1'),
+        document.getElementById('panel2')
+      ];
+      const pills = [
+        document.getElementById('pill0'),
+        document.getElementById('pill1'),
+        document.getElementById('pill2')
+      ];
+      const stepCounter = document.getElementById('stepCounter');
+      const prevBtn = document.getElementById('prevBtn');
+
+      let currentStep = 0;
+
+      function setStep(idx) {
+        currentStep = Math.max(0, Math.min(panels.length - 1, idx));
+        panels.forEach((p, i) => p.classList.toggle('active', i === currentStep));
+        pills.forEach((pill, i) => {
+          pill.style.width = i <= currentStep ? '100%' : '0%';
+        });
+        stepCounter.textContent = `${currentStep + 1} / 3`;
+        prevBtn.disabled = currentStep === 0;
+      }
+
+      prevBtn.addEventListener('click', () => setStep(currentStep - 1));
+
+      const openMsgBtn = document.getElementById('openMsgBtn');
+      const openGiftsBtn = document.getElementById('openGiftsBtn');
+      const msgToGiftsBtn = document.getElementById('msgToGiftsBtn');
+      if (openMsgBtn) openMsgBtn.addEventListener('click', () => setStep(1));
+      if (openGiftsBtn) openGiftsBtn.addEventListener('click', () => setStep(2));
+      if (msgToGiftsBtn) msgToGiftsBtn.addEventListener('click', () => setStep(2));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') setStep(currentStep - 1);
+      });
+
+      // --- Canvas Fallback for Missing Local JPGs ---
+      function buildCanvasFallback(label) {
+        try {
+          const c = document.createElement('canvas');
+          c.width = 400;
+          c.height = 400;
+          const ctx = c.getContext('2d');
+          const grad = ctx.createLinearGradient(0, 0, 400, 400);
+          grad.addColorStop(0, '#064e3b');
+          grad.addColorStop(1, '#1e1035');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 400, 400);
+
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.35)';
+          ctx.lineWidth = 4;
+          ctx.strokeRect(18, 18, 364, 364);
+
+          ctx.fillStyle = '#fbbf24';
+          ctx.font = 'bold 34px Outfit, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(label || 'FOTO', 200, 182);
+
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+          ctx.font = '600 17px Inter, sans-serif';
+          ctx.fillText('Toca "Probar mis 4 fotos"', 200, 228);
+          return c.toDataURL('image/png');
+        } catch (err) {
+          return '';
+        }
+      }
+
+      document.querySelectorAll('.gift-box img').forEach((img) => {
+        img.addEventListener('error', function () {
+          if (this.dataset.fallbackSet) return;
+          this.dataset.fallbackSet = '1';
+          this.src = buildCanvasFallback(this.dataset.label);
+        });
+      });
+
+      // --- Local Photo Uploader for Live Preview Testing ---
+      const localPhotoInput = document.getElementById('localPhotoInput');
+      const giftStatus = document.getElementById('giftStatus');
+      const createdUrls = [];
+
+      localPhotoInput.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []).slice(0, 4);
+        if (!files.length) return;
+
+        files.forEach((file, idx) => {
+          const url = URL.createObjectURL(file);
+          createdUrls.push(url);
+          const targetImg = document.querySelector(`.gift-box[data-idx="${idx}"] img`);
+          if (targetImg) {
+            targetImg.dataset.fallbackSet = '1';
+            targetImg.src = url;
+          }
+        });
+
+        giftStatus.textContent = `¡${files.length} foto(s) cargadas! Toca cada caja para abrir`;
+      });
+
+      window.addEventListener('beforeunload', () => {
+        createdUrls.forEach((u) => URL.revokeObjectURL(u));
+      });
+
+      // --- Gift Box Opening & Lightbox ---
+      const giftBoxes = Array.from(document.querySelectorAll('.gift-box'));
+      const lightboxModal = document.getElementById('lightboxModal');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+      let openedCount = 0;
+
+      giftBoxes.forEach((box) => {
+        box.addEventListener('click', () => {
+          const img = box.querySelector('img');
+          const caption = box.dataset.caption || '';
+
+          if (!box.classList.contains('opened')) {
+            box.classList.add('opened');
+            openedCount++;
+            giftStatus.textContent = openedCount === 4
+              ? '¡Abriste los 4 regalos! 🎉 Toca cualquiera para ampliar'
+              : `${openedCount} / 4 regalos abiertos`;
+            if (openedCount === 4) {
+              launchConfetti();
+            }
+          } else if (img) {
+            lightboxImg.src = img.src;
+            lightboxCaption.textContent = caption;
+            lightboxModal.classList.remove('hidden');
+            lightboxModal.classList.add('flex');
+          }
+        });
+      });
+
+      function closeLightbox() {
+        lightboxModal.classList.add('hidden');
+        lightboxModal.classList.remove('flex');
+      }
+      closeLightboxBtn.addEventListener('click', closeLightbox);
+      lightboxModal.addEventListener('click', (e) => {
+        if (e.target === lightboxModal) closeLightbox();
+      });
+
+      // --- Gentle Snow Canvas ---
+      const snowCanvas = document.getElementById('snowCanvas');
+      const sCtx = snowCanvas.getContext('2d');
+      let flakes = [];
+
+      function resizeSnow() {
+        snowCanvas.width = window.innerWidth;
+        snowCanvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeSnow);
+      resizeSnow();
+
+      for (let i = 0; i < 45; i++) {
+        flakes.push({
+          x: Math.random() * snowCanvas.width,
+          y: Math.random() * snowCanvas.height,
+          r: Math.random() * 2.2 + 0.8,
+          d: Math.random() * 0.65 + 0.25,
+          drift: Math.random() * 0.4 - 0.2
+        });
+      }
+
+      function drawSnow() {
+        sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+        sCtx.fillStyle = 'rgba(255, 255, 255, 0.52)';
+        sCtx.beginPath();
+        flakes.forEach((f) => {
+          sCtx.moveTo(f.x, f.y);
+          sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          f.y += f.d;
+          f.x += f.drift;
+          if (f.y > snowCanvas.height) {
+            f.y = -5;
+            f.x = Math.random() * snowCanvas.width;
+          }
+          if (f.x > snowCanvas.width) f.x = 0;
+          if (f.x < 0) f.x = snowCanvas.width;
+        });
+        sCtx.fill();
+        requestAnimationFrame(drawSnow);
+      }
+
+      // --- Confetti Celebration ---
+      const confettiCanvas = document.getElementById('confettiCanvas');
+      const cCtx = confettiCanvas.getContext('2d');
+      const confettiBtn = document.getElementById('confettiBtn');
+      let pieces = [];
+      let confettiActive = false;
+
+      function resizeConfetti() {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeConfetti);
+      resizeConfetti();
+
+      function launchConfetti() {
+        const colors = ['#34d399', '#fbbf24', '#c084fc', '#ffffff', '#10b981'];
+        for (let i = 0; i < 95; i++) {
+          pieces.push({
+            x: confettiCanvas.width / 2,
+            y: confettiCanvas.height * 0.65,
+            w: Math.random() * 8 + 4,
+            h: Math.random() * 5 + 3,
+            vx: (Math.random() - 0.5) * 14,
+            vy: Math.random() * -14 - 4,
+            g: 0.35,
+            rot: Math.random() * 360,
+            vr: (Math.random() - 0.5) * 12,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            life: 120 + Math.random() * 40
+          });
+        }
+        if (!confettiActive) {
+          confettiActive = true;
+          requestAnimationFrame(renderConfetti);
+        }
+      }
+
+      function renderConfetti() {
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        pieces = pieces.filter((p) => p.life > 0);
+        pieces.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.g;
+          p.rot += p.vr;
+          p.life -= 1;
+
+          cCtx.save();
+          cCtx.translate(p.x, p.y);
+          cCtx.rotate((p.rot * Math.PI) / 180);
+          cCtx.fillStyle = p.color;
+          cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          cCtx.restore();
+        });
+        if (pieces.length > 0) {
+          requestAnimationFrame(renderConfetti);
+        } else {
+          confettiActive = false;
+        }
+      }
+
+      confettiBtn.addEventListener('click', launchConfetti);
+
+      // Initialize
+      setStep(0);
+      drawSnow();
+
+      // Verify if local 26259.jpg loads inside sandboxed preview; if not, keep clean dark-emerald fallback
+      const bgProbe = new Image();
+      bgProbe.onerror = () => {
+        document.body.style.setProperty('--bg-image', 'none');
+      };
+      bgProbe.src = '26259.jpg';
+    })();
+  </script>
+</body>
+</html>
