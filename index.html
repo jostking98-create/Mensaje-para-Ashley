@@ -566,7 +566,7 @@
         if (e.key === 'ArrowLeft') setStep(currentStep - 1);
       });
 
-      // --- Canvas Fallback + Cache-Busting Retry for Local JPGs ---
+      // --- Canvas Fallback for Missing Local JPGs ---
       function buildCanvasFallback(label) {
         try {
           const c = document.createElement('canvas');
@@ -600,12 +600,6 @@
 
       document.querySelectorAll('.gift-box img').forEach((img) => {
         img.addEventListener('error', function () {
-          if (!this.dataset.retried) {
-            this.dataset.retried = '1';
-            const baseSrc = this.getAttribute('src').split('?')[0];
-            this.src = `${baseSrc}?v=${Date.now()}`;
-            return;
-          }
           if (this.dataset.fallbackSet) return;
           this.dataset.fallbackSet = '1';
           this.src = buildCanvasFallback(this.dataset.label);
