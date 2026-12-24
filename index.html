@@ -216,7 +216,7 @@
         Escribe la clave secreta que te dio José para abrir tu mensaje.
       </p>
 
-      <form id="lockForm" class="mt-4 space-y-3">
+      <div id="lockForm" class="mt-4 space-y-3">
         <input
           type="password"
           id="lockInput"
@@ -225,12 +225,13 @@
           class="w-full px-4 py-3 rounded-2xl bg-slate-950/70 border border-amber-300/35 text-white text-center text-sm focus:outline-none focus:border-amber-300"
         />
         <button
-          type="submit"
+          type="button"
+          id="lockSubmitBtn"
           class="w-full py-3 rounded-2xl font-bold text-sm text-slate-950 bg-gradient-to-r from-amber-200 via-amber-300 to-emerald-300 shadow-lg active:scale-[0.98] transition cursor-pointer"
         >
           Entrar 🎁
         </button>
-      </form>
+      </div>
 
       <p id="lockError" class="text-xs text-rose-300 font-semibold mt-2.5 min-h-[1rem]"></p>
     </div>
@@ -313,41 +314,4 @@
         </p>
         <div class="mt-7 flex flex-col gap-3.5 px-4 items-center">
           <button type="button" id="openMsgBtn" class="relative w-full max-w-[230px] h-12 rounded-xl font-bold text-xs text-slate-900 bg-gradient-to-br from-amber-100 via-amber-200 to-amber-300 border-2 border-amber-400/80 shadow-lg shadow-black/40 hover:scale-[1.03] active:scale-[0.97] transition cursor-pointer overflow-hidden flex items-end justify-center pb-1.5">
-            <svg class="absolute top-0 left-0 w-full h-full pointer-events-none" viewBox="0 0 230 48" preserveAspectRatio="none" aria-hidden="true">
-              <polygon points="0,0 115,24 230,0" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" stroke-linejoin="round" opacity="0.95" />
-              <line x1="0" y1="48" x2="96" y2="20" stroke="#d97706" stroke-width="1.1" opacity="0.35" />
-              <line x1="230" y1="48" x2="134" y2="20" stroke="#d97706" stroke-width="1.1" opacity="0.35" />
-            </svg>
-            <span class="absolute top-[15px] left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-gradient-to-br from-red-600 to-red-800 border border-amber-300/90 shadow-md"></span>
-            <span class="relative z-10 tracking-wide">𝓵𝓮𝓮𝓻 𝓶𝓮𝓷𝓼𝓪𝓳𝓮</span>
-          </button>
-
-          <button type="button" id="openGiftsBtn" class="relative w-full max-w-[230px] h-12 rounded-xl font-bold text-xs text-white bg-gradient-to-br from-emerald-700 via-emerald-800 to-emerald-950 border-2 border-amber-400/80 shadow-lg shadow-black/40 hover:scale-[1.03] active:scale-[0.97] transition cursor-pointer overflow-visible flex items-center justify-center">
-            <svg class="absolute -top-2.5 left-1/2 -translate-x-1/2 w-10 h-4 pointer-events-none" viewBox="0 0 40 16" fill="none" aria-hidden="true">
-              <path d="M20 14 C12 2, 2 4, 8 12 C11 15, 16 15, 20 14 Z" fill="#fbbf24" stroke="#b45309" stroke-width="1.2"/>
-              <path d="M20 14 C28 2, 38 4, 32 12 C29 15, 24 15, 20 14 Z" fill="#fbbf24" stroke="#b45309" stroke-width="1.2"/>
-              <circle cx="20" cy="13" r="2.8" fill="#fef08a" stroke="#b45309" stroke-width="1"/>
-            </svg>
-            <span class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-2.5 bg-gradient-to-r from-amber-300 via-amber-400 to-amber-300 opacity-90 pointer-events-none"></span>
-            <span class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-2 bg-gradient-to-b from-amber-300 via-amber-400 to-amber-300 opacity-85 pointer-events-none"></span>
-            <span class="relative z-10 px-2.5 py-0.5 rounded-md bg-emerald-950/90 border border-amber-400/50 text-amber-200 tracking-wide">𝓿𝓮𝓻 𝓻𝓮𝓰𝓪𝓵𝓸𝓼</span>
-          </button>
-        </div>
-      </section>
-
-      <section class="view-panel" id="panel1">
-        <div class="glass-card glass-emerald rounded-3xl p-5 sm:p-6">
-          <div class="flex items-center justify-between mb-3 pb-3 border-b border-white/10">
-            <div>
-              <p class="text-[11px] uppercase tracking-widest text-amber-300 font-bold">Una carta para ti</p>
-              <h2 class="font-display text-lg sm:text-xl font-extrabold text-white tracking-wide">✿ 𝐏𝐀𝐑𝐀 𝐀𝐒𝐇𝐋𝐄𝐘 ✿</h2>
-            </div>
-            <span class="text-2xl">💌</span>
-          </div>
-
-          <div class="font-editorial space-y-3 text-[1.08rem] text-slate-100/95 leading-relaxed">
-            <p>
-              Feliz Navidad, Ashley. Gracias por hacer que este año escolar fuera tan memorable y por estar siempre ahí con tu energía única.
-            </p>
-            <p>
-              Y como sobreviste a todo a pesar de que debías cosas y siempre sacándole cosas buenas de un desastre y algo tan
+            <svg class="absolute top-0 left-0
